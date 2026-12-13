@@ -7,7 +7,7 @@ mod tests {
     // TODO: Fix the compiler errors only by reordering the lines in the test.
     // Don't add, change or remove any line.
     #[test]
-    fn move_semantics4() {
+    fn move_semantics3() {
         let mut x = Vec::new();
         let y = &mut x;
         let z = &mut x;

@@ -1,22 +1,19 @@
-fn fill_vec(mut vec: Vec<i32>) -> Vec<i32> {
-    //      ^^^ added
-    vec.push(88);
-
-    vec
-}
-
 fn main() {
     // You can optionally experiment here.
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
     #[test]
     fn move_semantics3() {
-        let vec0 = vec![22, 44, 66];
-        let vec1 = fill_vec(vec0);
-        assert_eq!(vec1, [22, 44, 66, 88]);
+        let mut x = Vec::new();
+        let y = &mut x;
+        // `y` used here.
+        y.push(42);
+        // The mutable reference `y` is not used anymore,
+        // therefore a new reference can be created.
+        let z = &mut x;
+        z.push(13);
+        assert_eq!(x, [42, 13]);
     }
 }

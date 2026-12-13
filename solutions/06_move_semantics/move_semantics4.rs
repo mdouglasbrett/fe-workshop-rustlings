@@ -1,19 +1,23 @@
-fn main() {
-    // You can optionally experiment here.
+#![allow(clippy::ptr_arg)]
+
+// Borrows instead of taking ownership.
+// It is recommended to use `&str` instead of `&String` here. But this is
+// enough for now because we didn't handle strings yet.
+fn get_char(data: &String) -> char {
+    data.chars().last().unwrap()
 }
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn move_semantics4() {
-        let mut x = Vec::new();
-        let y = &mut x;
-        // `y` used here.
-        y.push(42);
-        // The mutable reference `y` is not used anymore,
-        // therefore a new reference can be created.
-        let z = &mut x;
-        z.push(13);
-        assert_eq!(x, [42, 13]);
-    }
+// Takes ownership instead of borrowing.
+fn string_uppercase(mut data: String) {
+    data = data.to_uppercase();
+
+    println!("{data}");
+}
+
+fn main() {
+    let data = "Rust is great!".to_string();
+
+    get_char(&data);
+
+    string_uppercase(data);
 }

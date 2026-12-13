@@ -1,22 +1,18 @@
-// TODO: Fix the compiler error in the function without adding any new line.
-fn fill_vec(vec: Vec<i32>) -> Vec<i32> {
-    vec.push(88);
-
-    vec
-}
-
 fn main() {
     // You can optionally experiment here.
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
+    // TODO: Fix the compiler errors only by reordering the lines in the test.
+    // Don't add, change or remove any line.
     #[test]
-    fn move_semantics3() {
-        let vec0 = vec![22, 44, 66];
-        let vec1 = fill_vec(vec0);
-        assert_eq!(vec1, [22, 44, 66, 88]);
+    fn move_semantics4() {
+        let mut x = Vec::new();
+        let y = &mut x;
+        let z = &mut x;
+        y.push(42);
+        z.push(13);
+        assert_eq!(x, [42, 13]);
     }
 }
